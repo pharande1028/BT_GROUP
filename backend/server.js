@@ -100,11 +100,6 @@ transaction(db, () => {
         }
         db.exec("INSERT INTO settings VALUES ('legacy_imported', '1')");
     }
-    if (process.env.ADMIN_PASSWORD && !verifyPassword(process.env.ADMIN_PASSWORD, getCredential.get("admin"))) {
-        const admin = hashPassword(process.env.ADMIN_PASSWORD);
-        setCredential.run("admin", admin.salt, admin.hash);
-        db.exec("DELETE FROM sessions WHERE role = 'admin'");
-    }
 });
 
 function loginLogLine(entry) {
@@ -350,6 +345,34 @@ route("GET", "/api/admin/login-history", async ctx => {
 route("GET", "/api/admin/login-history/download", async ctx => {
     requireSession(ctx, "admin");
     return { download: allLogins.all().map(loginLogLine).join("") };
+});
+
+route("POST", "/api/admin/password", async ctx => {
+    requireSession(ctx, "admin");
+    checkThrottle(ctx.ip);
+    const current = typeof ctx.body.currentPassword === "string" ? ctx.body.currentPassword : "";
+    const next = typeof ctx.body.newPassword === "string" ? ctx.body.newPassword : "";
+
+    if (!current) throw new HttpError(400, "Enter your current password.");
+    if (next.trim().length < 12 || next.length > 100) {
+        throw new HttpError(400, "New password must contain 12 to 100 characters.");
+    }
+    if (next === current) throw new HttpError(400, "New password must be different from current password.");
+
+    transaction(db, () => {
+        if (!verifyPassword(current, getCredential.get("admin"))) {
+            recordFailure(ctx.ip);
+            throw new HttpError(400, "Current password is incorrect.");
+        }
+        const credential = hashPassword(next);
+        setCredential.run("admin", credential.salt, credential.hash);
+        db.exec("DELETE FROM sessions WHERE role = 'admin'");
+    });
+
+    return {
+        body: { ok: true },
+        headers: { "Set-Cookie": sessionCookie("", 0) }
+    };
 });
 
 route("POST", "/api/admin/branch-password", async ctx => {

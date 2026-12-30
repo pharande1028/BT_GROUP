@@ -30,7 +30,7 @@ async function fixture(t, legacy = {}) {
     }));
     let child;
     let base;
-    const env = { ...process.env, DATA_DIR: data, ADMIN_PASSWORD: "", SECURE_COOKIES: "" };
+    const env = { ...process.env, DATA_DIR: data, ADMIN_PASSWORD: adminPassword, SECURE_COOKIES: "" };
 
     async function stop() {
         if (child && child.exitCode === null && child.signalCode === null) {
@@ -111,6 +111,34 @@ test("five concurrent admin sessions total, with replacement, logout and expiry"
     await app.admin("New admin");
     await app.expireSessions();
     await app.admin("After expiry");
+});
+
+test("admin password change requires the current password, revokes admin sessions, and survives restart", async t => {
+    const app = await fixture(t);
+    const { cookie } = await app.admin("Admin");
+    const otherAdmin = await app.admin("Second admin");
+    const manager = await app.manager("Branch manager");
+    const newPassword = randomBytes(16).toString("hex");
+    const body = { currentPassword: adminPassword, newPassword };
+    const change = (cookie, body, status = 200) =>
+        app.request("/api/admin/password", { method: "POST", cookie, body, status });
+
+    await change(undefined, body, 401);
+    await change(manager.cookie, body, 403);
+    await change(cookie, { ...body, currentPassword: newPassword }, 400);
+    await change(cookie, { ...body, newPassword: "too short" }, 400);
+    await change(cookie, { ...body, newPassword: adminPassword }, 400);
+    const result = await change(cookie, body);
+    assert.match(result.headers.get("set-cookie"), /Max-Age=0/);
+    await app.request("/api/me", { cookie, status: 401 });
+    await app.request("/api/me", { cookie: otherAdmin.cookie, status: 401 });
+    await app.request("/api/me", { cookie: manager.cookie });
+
+    await app.restart();
+    await app.admin("Admin", 401);
+    await app.request("/api/login/admin", {
+        method: "POST", body: { name: "Admin", password: newPassword }
+    });
 });
 
 test("four sign-ins per branch and manager, with an admin-only persistent audit", async t => {

@@ -23,7 +23,7 @@ node --env-file=.env server.js
 
 Open [http://localhost:8000](http://localhost:8000). If port 8000 is in use, set `PORT=8001` in `.env` and open [http://localhost:8001](http://localhost:8001). Run `npm test` from `backend` for the SQLite and HTTP integration tests.
 
-On subsequent starts, the same command loads your local settings, including `PORT`. `npm start` does not load `.env`; it can still use the existing SQLite credentials. Branch password settings are only used during first initialization and do not overwrite changes made in the admin panel.
+On subsequent starts, the same command loads your local settings, including `PORT`. `npm start` does not load `.env`; it can still use the existing SQLite credentials. Password settings are only used during first initialization and do not overwrite changes made in the admin panel.
 
 ## View and edit bills
 
@@ -41,7 +41,9 @@ The runtime data directory and `backend\.env` are ignored by Git. Only the blank
 - **Admin Login:** Enter your name and the shared admin password.
 - **User Login:** Enter your name, select your branch, and use that branch's shared password.
 
-Admins can change branch passwords (requires the current one). Setting `ADMIN_PASSWORD` when starting the server updates the shared admin password and revokes existing admin sessions if the password changed.
+To change the shared admin password, sign in and open **Admin Panel → Change Admin Password**. Enter the current password and confirm a new one (12–100 characters). All admin sessions are signed out; admins must use the new password to sign back in. Branch passwords and branch sessions are unchanged. Changing `ADMIN_PASSWORD` in `.env` does not reset an existing database's password.
+
+Admins can also change branch passwords (requires the branch's current password).
 
 ## Concurrent sign-ins
 

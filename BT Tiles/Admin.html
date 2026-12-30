@@ -471,6 +471,11 @@ body {
         border-bottom: 1px solid #eee;
     }
     .login-history th { background: #faf2f2; }
+    .admin-password { margin: 0 0 24px; }
+    .admin-password summary { cursor: pointer; font-weight: 700; color: #850000; }
+    .admin-password form { display: grid; gap: 8px; max-width: 380px; }
+    .admin-password input { width: 100%; padding: 8px; border: 1px solid #999; border-radius: 6px; }
+    .admin-password button { justify-self: start; cursor: pointer; }
 </style>
 </head>
 
@@ -544,6 +549,21 @@ body {
 
     </section>
 
+
+    <details class="login-history admin-password" id="adminPasswordSettings" hidden>
+        <summary>Change Admin Password</summary>
+        <p>This changes the shared admin password and signs out all admins. Branch passwords stay the same.</p>
+        <form id="adminPasswordForm" method="post">
+            <label for="currentAdminPassword">Current password</label>
+            <input id="currentAdminPassword" type="password" autocomplete="current-password" required>
+            <label for="newAdminPassword">New password (12 to 100 characters)</label>
+            <input id="newAdminPassword" type="password" autocomplete="new-password" minlength="12" maxlength="100" required>
+            <label for="confirmAdminPassword">Confirm new password</label>
+            <input id="confirmAdminPassword" type="password" autocomplete="new-password" minlength="12" maxlength="100" required>
+            <button type="submit">Change password</button>
+            <p id="adminPasswordStatus" role="status"></p>
+        </form>
+    </details>
 
     <section class="login-history" id="loginHistory" hidden aria-labelledby="loginHistoryTitle">
         <h2 id="loginHistoryTitle">Branch Manager Login History</h2>
@@ -758,11 +778,40 @@ BT.requireSession("admin").then(function (session) {
     document.getElementById("adminAvatar").textContent =
         session.name.charAt(0).toUpperCase();
 
+    document.getElementById("adminPasswordForm").addEventListener("submit", changeAdminPassword);
+    document.getElementById("adminPasswordSettings").hidden = false;
     document.getElementById("loginHistory").hidden = false;
     document.getElementById("refreshLoginHistory").addEventListener("click", loadLoginHistory);
     loadLoginHistory();
 
 });
+
+async function changeAdminPassword(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector("button");
+    const status = document.getElementById("adminPasswordStatus");
+    const currentPassword = document.getElementById("currentAdminPassword").value;
+    const newPassword = document.getElementById("newAdminPassword").value;
+
+    if (newPassword !== document.getElementById("confirmAdminPassword").value) {
+        status.textContent = "The new passwords do not match.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Changing password...";
+    try {
+        await BT.api.post("/api/admin/password", { currentPassword, newPassword });
+    } catch (error) {
+        status.textContent = error.message;
+        button.disabled = false;
+        return;
+    }
+    form.reset();
+    alert("Admin password changed. Sign in again with your new password.");
+    window.location.replace("login.html");
+}
 
 async function loadLoginHistory() {
     const button = document.getElementById("refreshLoginHistory");
