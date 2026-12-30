@@ -158,7 +158,6 @@ test("four sign-ins per branch and manager, with an admin-only persistent audit"
     await app.logout(first.cookie);
     await app.manager("Test Manager");
     const { cookie } = await app.admin("Auditor");
-    await app.request("/api/admin/reset", { method: "POST", cookie });
     await app.restart();
     const { body: entries } = await app.request(history, { cookie });
     assert.equal(entries.length, 7);
@@ -169,6 +168,37 @@ test("four sign-ins per branch and manager, with an admin-only persistent audit"
     assert.match(download.headers.get("Content-Disposition"), /attachment.*branch-logins\.jsonl/);
     assert.equal(app.log(), download.body);
     assert.deepEqual(download.body.trim().split("\n").map(JSON.parse), entries.slice().reverse());
+});
+
+test("confirmed admin reset clears member and bill records in every branch and keeps logins", async t => {
+    const members = ["Sangli", "Karad"].map((branch, index) => ({
+        id: `member-${index}`, branch, phone: "9876543210"
+    }));
+    const bills = members.map(({ id, branch }) => ({
+        id: `bill-${id}`, memberId: id, branch, amount: 1000
+    }));
+    const app = await fixture(t, { members, bills });
+    const sangli = await app.manager("Manager", "Sangli");
+    const karad = await app.manager("Manager", "Karad");
+    const admin = await app.admin("Admin");
+    const reset = (cookie, body, status) =>
+        app.request("/api/admin/reset", { method: "POST", cookie, body, status });
+    const confirm = { confirmReset: true };
+    await reset(sangli.cookie, confirm, 403);
+    await reset(admin.cookie, {}, 400);
+    assert.deepEqual((await app.request("/api/members", { cookie: sangli.cookie })).body, [members[0]]);
+    assert.deepEqual((await app.request("/api/bills", { cookie: karad.cookie })).body, [bills[1]]);
+
+    await reset(admin.cookie, confirm, 200);
+    await app.restart();
+    for (const { cookie } of [sangli, karad]) {
+        assert.deepEqual((await app.request("/api/members", { cookie })).body, []);
+        assert.deepEqual((await app.request("/api/bills", { cookie })).body, []);
+    }
+    const history = await app.request("/api/admin/login-history", { cookie: admin.cookie });
+    assert.equal(history.body.length, 2);
+    await app.admin("Admin");
+    await app.manager("Manager", "Sangli");
 });
 
 test("legacy members and bills migrate once and remain branch-scoped", async t => {

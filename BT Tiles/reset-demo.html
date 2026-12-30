@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reset Demo | Balaji Group</title>
+<title>Reset Database Records | Balaji Group</title>
 
 <style>
 * {
@@ -71,9 +71,11 @@ button {
     margin-top: 10px;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     background: #970000;
 }
+
+button:disabled { opacity: .6; }
 
 .back-btn {
     display: inline-block;
@@ -93,25 +95,21 @@ button:hover {
 
 <div class="reset-card">
 
-    <h1>Reset Demo Data</h1>
+    <h1>Reset Database Records</h1>
 
     <p class="description">
-        Reset your Balaji Group website to a fresh
-        zero-data demonstration state.
+        Use this manual reset when you need to start with an empty member and bill list, such as at year-end.
     </p>
 
     <div class="warning">
         <strong>Warning:</strong><br>
-        This will permanently delete registered members
-        and purchase history stored by this website in
-        the current browser's Local Storage.
-
-        Login credentials, branch selection and website
-        files will not be deleted.
+        This permanently deletes all members and bills across all branches.
+        Passwords, active sessions, settings, and login history are kept.
+        Back up the database before proceeding.
     </div>
 
-    <button onclick="resetDemo()">
-        RESET ALL DEMO DATA
+    <button type="button" id="resetDatabase" disabled>
+        RESET ALL MEMBER AND BILL RECORDS
     </button>
 
     <a href="Admin.html" class="back-btn">
@@ -123,35 +121,23 @@ button:hover {
 <script src="app.js"></script>
 <script>
 
-BT.requireSession("admin");
+const resetButton = document.getElementById("resetDatabase");
+BT.requireSession("admin").then(() => {
+    resetButton.addEventListener("click", resetRecords);
+    resetButton.disabled = false;
+});
 
-async function resetDemo() {
-
-    const confirmation = confirm(
-        "Are you sure you want to reset the website?\n\n" +
-        "All members and purchase records of ALL branches will be deleted."
-    );
-
-    if (!confirmation) {
-        return;
-    }
-
+async function resetRecords() {
+    if (!confirm("Reset the database records? All members and bills across every branch will be deleted.")) return;
+    if (!confirm("Final confirmation: permanently delete all members and bills? This cannot be undone.")) return;
+    resetButton.disabled = true;
     try {
-
-        await BT.api.post("/api/admin/reset", {});
-
-        alert(
-            "Demo data reset successfully!\n\n" +
-            "Members: 0\n" +
-            "Purchase History: 0"
-        );
-
-        window.location.href = "Admin.html";
-
+        await BT.api.post("/api/admin/reset", { confirmReset: true });
+        alert("Database reset complete. All members and bills were cleared.");
+        window.location.replace("Admin.html");
     } catch (error) {
-
-        alert("Unable to reset demo data: " + error.message);
-
+        alert("Unable to reset records: " + error.message);
+        resetButton.disabled = false;
     }
 }
 </script>

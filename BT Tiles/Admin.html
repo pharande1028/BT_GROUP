@@ -583,6 +583,12 @@ body {
         </div>
     </section>
 
+    <section class="login-history" id="databaseReset" hidden aria-labelledby="databaseResetTitle">
+        <h2 id="databaseResetTitle">Reset Database Records</h2>
+        <p>Clear members and bills across all branches. Passwords and login history are kept.</p>
+        <a href="reset-demo.html">Open database reset</a>
+    </section>
+
     <!-- BRANCH OPTIONS -->
 
     <section class="branch-grid">
@@ -781,6 +787,7 @@ BT.requireSession("admin").then(function (session) {
     document.getElementById("adminPasswordForm").addEventListener("submit", changeAdminPassword);
     document.getElementById("adminPasswordSettings").hidden = false;
     document.getElementById("loginHistory").hidden = false;
+    document.getElementById("databaseReset").hidden = false;
     document.getElementById("refreshLoginHistory").addEventListener("click", loadLoginHistory);
     loadLoginHistory();
 

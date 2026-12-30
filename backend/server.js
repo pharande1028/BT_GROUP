@@ -397,6 +397,7 @@ route("POST", "/api/admin/branch-password", async ctx => {
 
 route("POST", "/api/admin/reset", async ctx => {
     requireSession(ctx, "admin");
+    if (ctx.body.confirmReset !== true) throw new HttpError(400, "Confirm the database reset before proceeding.");
     db.exec("DELETE FROM members");
     return { ok: true };
 });

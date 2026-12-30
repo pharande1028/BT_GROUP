@@ -54,7 +54,11 @@ Admins can also change branch passwords (requires the branch's current password)
 
 ## Branch manager login history
 
-Open **Admin Panel → Branch Manager Login History** to see the latest 100 successful branch sign-ins. **Download full log** exports all recorded entries. The server also writes `backend/data/branch-logins.jsonl`, with a UTC timestamp, branch, and entered name per line. No passwords or session tokens are recorded. Failed attempts and sign-ins before this feature are not listed. Resetting members and bills in `reset-demo.html` keeps the login history.
+Open **Admin Panel → Branch Manager Login History** to see the latest 100 successful branch sign-ins. **Download full log** exports all recorded entries. The server also writes `backend/data/branch-logins.jsonl`, with a UTC timestamp, branch, and entered name per line. No passwords or session tokens are recorded. Failed attempts and sign-ins before this feature are not listed.
+
+## Reset records at year-end
+
+Back up the database first. In **Admin Panel → Reset Database Records**, open the reset page and accept both confirmation prompts. Cancel either prompt to leave the data unchanged. The reset permanently clears members and bills across all branches while preserving passwords, active sessions, settings, and login history. It runs only when an admin requests it; there is no automatic schedule or yearly limit.
 
 ## Access from other devices
 
