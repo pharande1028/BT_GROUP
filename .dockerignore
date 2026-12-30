@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!.dockerignore
+!BT Tiles/
+!BT Tiles/*.html
+!BT Tiles/app.js
+!BT Tiles/Logo.jpeg
+!backend/
+!backend/package.json
+!backend/server.js
+!backend/storage.js

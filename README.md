@@ -62,4 +62,12 @@ Back up the database first. In **Admin Panel → Reset Database Records**, open 
 
 ## Access from other devices
 
+### Deploy on Railway
+
+Use the [root Dockerfile](./Dockerfile) with one Railway service and leave the service's Root Directory unset. The image includes the frontend and backend, but the [Docker build allowlist](./.dockerignore) excludes local configuration, the database, logs, and keys.
+
+Attach a persistent volume at `/data` before the first deployment. The container defaults to `DATA_DIR=/data` and `HOST=0.0.0.0`. In Railway's service variables, set `SECURE_COOKIES=1` and provide fresh passwords for the admin and all seven branches using the names in [the environment template](./backend/.env.example). Leave `PORT` unset so Railway supplies it. Generate an HTTPS domain under **Settings → Networking → Public Networking**.
+
+### Other hosting
+
 The default listener is local only (`127.0.0.1:8000`). For real use, run one application process behind an HTTPS reverse proxy that preserves the public `Host` header, set `SECURE_COOKIES=1` before starting the app, and have all devices use the same HTTPS URL. If you imported an older database, replace any legacy demo passwords before enabling remote access. `HOST` and `PORT` override the bind address and port when needed. `DATA_DIR` overrides the storage location and must stay outside the public frontend directory.
