@@ -1,0 +1,940 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Members | Balaji Group</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f5f7;
+    color: #252525;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(110deg, #850000, #c90000, #ed2929);
+    color: white;
+    padding: 15px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand img {
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.brand-text h2 {
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.brand-text p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.user-info {
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+body > nav {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 3%;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+body > nav a {
+    text-decoration: none;
+    color: #444;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    transition: 0.25s;
+}
+
+body > nav a:hover {
+    background: #fff0f0;
+    color: #c00000;
+}
+
+body > nav a.active {
+    background: #c90000;
+    color: white;
+}
+
+/* MAIN */
+.container {
+    width: 92%;
+    max-width: 1450px;
+    margin: 35px auto;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    color: #252525;
+    font-weight: 750;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.member-count {
+    background: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    border: 1px solid #e8e8e8;
+    font-size: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+.member-count span {
+    color: #c90000;
+    font-size: 20px;
+    font-weight: 750;
+    margin-left: 8px;
+}
+
+/* TABLE CARD */
+.table-card {
+    background: white;
+    border-radius: 13px;
+    padding: 23px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.055);
+    border: 1px solid #ededed;
+}
+
+.table-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.table-top h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.search-box {
+    width: 310px;
+    max-width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.search-box input:focus {
+    border-color: #c90000;
+    box-shadow: 0 0 0 3px rgba(201,0,0,0.08);
+}
+
+/* TABLE */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1120px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #fff1f1;
+}
+
+th {
+    padding: 15px 13px;
+    text-align: left;
+    color: #a40000;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    color: #444;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #fffafa;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.serial-number {
+    font-weight: 650;
+    color: #777;
+}
+
+.member-name button {
+    border: 0;
+    background: none;
+    color: #a40000;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.occupation {
+    display: inline-block;
+    padding: 6px 11px;
+    background: #f2f2f2;
+    color: #555;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.action-buttons button {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.add-bill-btn {
+    background: #168449;
+    color: white;
+}
+
+.add-bill-btn:hover {
+    background: #106b39;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(22,132,73,0.2);
+}
+
+.edit-bill-btn {
+    background: #8a5700;
+    color: white;
+}
+
+.edit-bill-btn:hover {
+    background: #6d4500;
+    transform: translateY(-2px);
+}
+
+.bill-editor {
+    margin: auto;
+    width: min(420px, calc(100% - 32px));
+    padding: 22px;
+    border: none;
+    border-radius: 12px;
+    color: #222;
+}
+
+.bill-editor::backdrop { background: rgba(0, 0, 0, 0.5); }
+.bill-editor p { margin: 8px 0; }
+.bill-editor label { display: grid; gap: 4px; margin: 10px 0; }
+.bill-editor input, .bill-editor select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #999;
+    border-radius: 5px;
+}
+.bill-editor .action-buttons { justify-content: flex-end; margin-top: 14px; }
+.bill-editor button:disabled { opacity: .6; cursor: wait; }
+
+.bill-history { width: min(680px, calc(100% - 32px)); }
+.bill-history table { min-width: 290px; }
+.bill-history td { overflow-wrap: anywhere; }
+.bill-history td:last-child { white-space: nowrap; }
+
+.remove-member-btn {
+    background: #d71920;
+    color: white;
+}
+
+.remove-member-btn:hover {
+    background: #a90008;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(215,25,32,0.2);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+    color: #888;
+}
+
+.empty-state h3 {
+    color: #444;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.add-member-link {
+    display: inline-block;
+    background: #c90000;
+    color: white;
+    text-decoration: none;
+    padding: 11px 19px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    transition: 0.2s;
+}
+
+.add-member-link:hover {
+    background: #990000;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+    margin-top: 55px;
+    background: linear-gradient(110deg, #850000, #c90000, #ed2929);
+    color: white;
+    text-align: center;
+    padding: 17px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .user-info {
+        text-align: center;
+        width: 100%;
+    }
+
+    .brand-text {
+        text-align: left;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .table-card {
+        padding: 15px;
+    }
+
+    .table-top {
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="brand">
+        <img src="logo.jpeg" alt="Balaji Group Logo">
+
+        <div class="brand-text">
+            <h2>BALAJI GROUP</h2>
+            <p>CONTRACTOR REWARDS PROGRAM</p>
+        </div>
+    </div>
+
+    <div class="user-info">
+        <div>Welcome, <strong id="welcomeUser">User</strong></div>
+        <div>Selected Branch: <strong id="welcomeBranch">Branch</strong></div>
+    </div>
+
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="home.html">HOME</a>
+    <a href="Addmember.html">ADD MEMBER</a>
+    <a href="Viewmember.html" class="active">VIEW MEMBER</a>
+    <a href="Leaderboard.html">LEADERBOARD</a>
+    <a href="Trip.html">TRIP ELIGIBILITY</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <div class="page-heading">
+
+        <div>
+            <h1>VIEW MEMBERS</h1>
+            <p>View, search and manage all registered members.</p>
+        </div>
+
+        <div class="member-count">
+            TOTAL MEMBERS
+            <span id="memberCount">0</span>
+        </div>
+
+    </div>
+
+    <section class="table-card">
+
+        <div class="table-top">
+
+            <h2>Registered Members</h2>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="memberSearch"
+                    placeholder="Search by name, phone or occupation..."
+                    oninput="renderMembers()"
+                >
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>SR. NO.</th>
+                        <th>NAME</th>
+                        <th>PHONE NO.</th>
+                        <th>ADDRESS</th>
+                        <th>OCCUPATION</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="memberTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display:none;">
+
+            <h3>No Members Found</h3>
+
+            <p>There are no registered members matching your search.</p>
+
+            <a href="Addmember.html" class="add-member-link">
+                + ADD NEW MEMBER
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<dialog class="bill-editor bill-history" id="billHistory" aria-labelledby="billHistoryTitle">
+    <h2 id="billHistoryTitle">Bill History</h2>
+    <p id="billHistoryMember"></p>
+    <p id="billHistoryEmpty" hidden>No bills have been recorded for this member.</p>
+    <div class="table-wrapper" id="billHistoryTable">
+        <table>
+            <thead>
+                <tr><th scope="col">Date</th><th scope="col">Site</th><th scope="col">Amount (₹)</th></tr>
+            </thead>
+            <tbody id="billHistoryRows"></tbody>
+        </table>
+    </div>
+    <form method="dialog" class="action-buttons">
+        <button type="submit" class="edit-bill-btn">CLOSE</button>
+    </form>
+</dialog>
+
+<dialog class="bill-editor" id="billEditor" aria-labelledby="billEditorTitle">
+    <h2 id="billEditorTitle">Edit Bill</h2>
+    <p id="billEditorMember"></p>
+    <form id="billEditorForm">
+        <fieldset id="billEditorFields" style="border: 0; min-width: 0">
+            <label>Bill <select id="editBillChoice" required></select></label>
+            <label>Date <input id="editBillDate" type="date" required></label>
+            <label>Site <input id="editBillSite" maxlength="100" required></label>
+            <label>Amount (₹) <input id="editBillAmount" type="number" min="0.01" max="10000000000" step="0.01" required></label>
+        </fieldset>
+        <p id="billEditorStatus" role="status"></p>
+        <div class="action-buttons">
+            <button type="button" id="closeBillEditor">CANCEL</button>
+            <button type="submit" class="edit-bill-btn" id="saveBillEdit">SAVE CHANGES</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 BALAJI GROUP | CONTRACTOR REWARDS PROGRAM
+</footer>
+
+<script src="app.js"></script>
+<script>
+
+/* USER AND BRANCH DETAILS (server session) */
+const workspaceReady = BT.requireWorkspace();
+
+let cachedMembers = [];
+let cachedBills = [];
+
+function getMembers() {
+    return cachedMembers;
+}
+
+async function refreshMembers() {
+
+    await workspaceReady;
+
+    const results = await Promise.all([
+        BT.api.get("/api/members"),
+        BT.api.get("/api/bills")
+    ]);
+
+    cachedMembers = results[0];
+    cachedBills = results[1];
+
+    renderMembers();
+}
+
+function reloadMembers() {
+    refreshMembers().catch(function(error) {
+        console.error(error);
+    });
+}
+
+
+/* PREVENT HTML INJECTION */
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+
+    });
+}
+
+
+/* DISPLAY MEMBERS */
+function renderMembers() {
+
+    const members = getMembers();
+
+    const searchValue = document
+        .getElementById("memberSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const filteredMembers = members
+        .map((member, index) => ({ member, index }))
+        .filter(item => {
+
+            const member = item.member;
+
+            return (
+                String(member.name || "").toLowerCase().includes(searchValue) ||
+                String(member.phone || "").toLowerCase().includes(searchValue) ||
+                String(member.occupation || "").toLowerCase().includes(searchValue)
+            );
+
+        });
+
+    const tableBody = document.getElementById("memberTableBody");
+
+    const emptyState = document.getElementById("emptyState");
+
+    document.getElementById("memberCount").textContent = members.length;
+
+    tableBody.innerHTML = "";
+
+    if (filteredMembers.length === 0) {
+
+        emptyState.style.display = "block";
+
+        return;
+    }
+
+    emptyState.style.display = "none";
+
+    filteredMembers.forEach(item => {
+
+        const member = item.member;
+
+        const originalIndex = item.index;
+
+        const row = document.createElement("tr");
+
+        const memberId = String(member.id ?? "");
+
+        const memberName = escapeHTML(member.name || "N/A");
+
+        const memberPhone = escapeHTML(member.phone || "N/A");
+
+        const memberAddress = escapeHTML(member.address || "N/A");
+
+        const memberOccupation = escapeHTML(member.occupation || "N/A");
+
+        row.innerHTML = `
+
+            <td class="serial-number">${originalIndex + 1}</td>
+
+            <td class="member-name"><button type="button" class="member-bill-history">${memberName}</button></td>
+
+            <td>${memberPhone}</td>
+
+            <td>${memberAddress}</td>
+
+            <td>
+                <span class="occupation">${memberOccupation}</span>
+            </td>
+
+            <td>
+
+                <div class="action-buttons">
+
+                    <button
+                        class="add-bill-btn"
+                        type="button"
+                        onclick="addBill(this)"
+                        data-member-id="${escapeHTML(memberId)}">
+
+                        + ADD BILL
+
+                    </button>
+
+                    <button
+                        class="edit-bill-btn"
+                        type="button"
+                        onclick="editBill(this)"
+                        data-member-id="${escapeHTML(memberId)}">
+                        EDIT BILL
+                    </button>
+
+                    <button
+                        class="remove-member-btn"
+                        type="button"
+                        onclick="removeMember(this)"
+                        data-member-id="${escapeHTML(memberId)}">
+
+                        REMOVE
+
+                    </button>
+
+                </div>
+
+            </td>
+
+        `;
+
+        row.querySelector(".member-bill-history").addEventListener("click", () => showBillHistory(member));
+        tableBody.appendChild(row);
+
+    });
+
+}
+
+
+/* ADD BILL BUTTON */
+function addBill(button) {
+
+    const memberId = button.getAttribute("data-member-id");
+
+    if (!memberId) {
+
+        alert("This member does not have a valid ID.");
+
+        return;
+    }
+
+    const members = getMembers();
+
+    const member = members.find(item =>
+        String(item.id) === String(memberId)
+    );
+
+    if (!member) {
+
+        alert("Member not found. Please refresh the page.");
+
+        return;
+    }
+
+    const addBillURL =
+        new URL("Addbill.html", window.location.href);
+
+    addBillURL.searchParams.set("memberId", member.id);
+
+    window.location.assign(addBillURL.href);
+
+}
+
+
+const billEditor = document.getElementById("billEditor");
+const billChoice = document.getElementById("editBillChoice");
+const billDate = document.getElementById("editBillDate");
+const billSite = document.getElementById("editBillSite");
+const billAmount = document.getElementById("editBillAmount");
+const billFields = document.getElementById("billEditorFields");
+const billStatus = document.getElementById("billEditorStatus");
+const saveBillEdit = document.getElementById("saveBillEdit");
+const closeBillEditor = document.getElementById("closeBillEditor");
+const billCurrency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
+
+function getMemberBills(memberId) {
+    return cachedBills.filter(bill => String(bill.memberId) === String(memberId));
+}
+
+function showBillHistory(member) {
+    const bills = getMemberBills(member.id);
+    const rows = document.createDocumentFragment();
+    for (const bill of bills) {
+        const row = document.createElement("tr");
+        for (const value of [bill.date, bill.site, billCurrency.format(bill.amount)]) {
+            row.insertCell().textContent = value;
+        }
+        rows.appendChild(row);
+    }
+
+    document.getElementById("billHistoryMember").textContent = member.name;
+    document.getElementById("billHistoryRows").replaceChildren(rows);
+    document.getElementById("billHistoryTable").hidden = bills.length === 0;
+    document.getElementById("billHistoryEmpty").hidden = bills.length > 0;
+    document.getElementById("billHistory").showModal();
+}
+
+function billOption(bill) {
+    return `${bill.date} — ${bill.site} — ${billCurrency.format(bill.amount)} (${bill.id.slice(-8)})`;
+}
+
+function fillBillEditor() {
+    const bill = cachedBills.find(item => item.id === billChoice.value);
+    billDate.value = bill?.date ?? "";
+    billSite.value = bill?.site ?? "";
+    billAmount.value = bill?.amount ?? "";
+    billStatus.textContent = "";
+}
+
+function editBill(button) {
+    const member = getMembers().find(item => String(item.id) === button.dataset.memberId);
+    if (!member) {
+        alert("Member not found. Please refresh the page.");
+        return;
+    }
+    const bills = getMemberBills(member.id);
+    document.getElementById("billEditorMember").textContent = member.name;
+    billChoice.replaceChildren(...bills.map(bill => new Option(billOption(bill), bill.id)));
+    fillBillEditor();
+    billFields.hidden = saveBillEdit.hidden = bills.length === 0;
+    billFields.disabled = bills.length === 0;
+    if (!bills.length) billStatus.textContent = "No bills to edit. Use Add Bill to create one.";
+    billEditor.showModal();
+}
+
+billChoice.addEventListener("change", fillBillEditor);
+closeBillEditor.addEventListener("click", () => billEditor.close());
+billEditor.addEventListener("cancel", event => {
+    if (saveBillEdit.disabled) event.preventDefault();
+});
+
+document.getElementById("billEditorForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!billChoice.value || saveBillEdit.disabled) return;
+    const url = "/api/bills/" + encodeURIComponent(billChoice.value);
+    const details = { date: billDate.value, site: billSite.value, amount: Number(billAmount.value) };
+    billFields.disabled = saveBillEdit.disabled = closeBillEditor.disabled = true;
+    billStatus.textContent = "Saving changes...";
+    try {
+        const updatedBill = await BT.api.put(url, details);
+        cachedBills = cachedBills.map(bill => bill.id === updatedBill.id ? updatedBill : bill);
+        billChoice.selectedOptions[0].textContent = billOption(updatedBill);
+        fillBillEditor();
+        billStatus.textContent = "Bill updated.";
+    } catch (error) {
+        billStatus.textContent = error.message;
+    } finally {
+        billFields.disabled = saveBillEdit.disabled = closeBillEditor.disabled = false;
+    }
+});
+
+/* REMOVE MEMBER AND ALL ASSOCIATED PURCHASE HISTORY */
+async function removeMember(button) {
+
+    const memberId = button.getAttribute("data-member-id");
+
+    if (!memberId) {
+
+        alert("This member does not have a valid member ID.");
+
+        return;
+    }
+
+    const member = cachedMembers.find(item =>
+        String(item.id) === String(memberId)
+    );
+
+    if (!member) {
+
+        alert("Member not found.");
+
+        return;
+    }
+
+    const memberBills = cachedBills.filter(bill =>
+        String(bill.memberId) === String(memberId)
+    );
+
+    const confirmation = confirm(
+
+        "Are you sure you want to permanently remove this member?\n\n" +
+
+        "Name: " + (member.name || "N/A") + "\n" +
+
+        "Phone: " + (member.phone || "N/A") + "\n" +
+
+        "Purchase records to be deleted: " + memberBills.length +
+
+        "\n\nThe member and all associated purchase history will be deleted."
+
+    );
+
+    if (!confirmation) {
+
+        return;
+    }
+
+    try {
+
+        const result = await BT.api.del(
+            "/api/members/" + encodeURIComponent(memberId)
+        );
+
+        await refreshMembers();
+
+        alert(
+
+            "Member removed successfully!\n\n" +
+
+            "Member: " + (member.name || "N/A") + "\n" +
+
+            "Purchase records deleted: " + result.deletedBills
+
+        );
+
+    } catch (error) {
+
+        alert("Unable to remove the member: " + error.message);
+
+    }
+
+}
+
+
+/* INITIAL DISPLAY */
+reloadMembers();
+
+
+/* REFRESH WHEN RETURNING TO THIS PAGE */
+window.addEventListener("pageshow", function(event) {
+
+    if (event.persisted) reloadMembers();
+
+});
+
+</script>
+
+</body>
+</html>

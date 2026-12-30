@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belgavi SBT | Balaji Group Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f7f8fa;min-height:100vh;color:#222}
+@keyframes gradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.header{width:100%;min-height:85px;background:linear-gradient(120deg,#850000,#b00000,#d41414,#850000);background-size:300% 300%;animation:gradientFlow 8s ease infinite;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.header-left{display:flex;align-items:center;gap:15px}.logo{width:56px;height:56px;border-radius:50%;background:white;border:2px solid rgba(255,255,255,.85);overflow:hidden;flex-shrink:0}.logo img{width:100%;height:100%;object-fit:cover}
+.header-title{color:white;font-size:23px;font-weight:850;letter-spacing:1.2px}.header-title span{display:block;font-size:11px;letter-spacing:3px;font-weight:600;margin-top:3px;opacity:.85}
+.header-right{display:flex;align-items:center;gap:18px}.admin-profile{display:flex;align-items:center;gap:11px;color:white}.admin-avatar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+.admin-details{display:flex;flex-direction:column;gap:3px}.admin-label{font-size:10px;opacity:.8;letter-spacing:1.3px;font-weight:600}.admin-name{font-size:14px;font-weight:750}
+.logout-btn{padding:10px 17px;border:1px solid rgba(255,255,255,.55);border-radius:9px;background:rgba(255,255,255,.13);color:white;font-size:12px;font-weight:750;cursor:pointer}.logout-btn:hover{background:white;color:#a00000}
+.main-container{width:100%;max-width:1100px;margin:auto;padding:55px 35px 60px}.page-heading{margin-bottom:38px}.page-heading h1{font-size:30px;font-weight:800;margin-bottom:9px}.page-heading h1 span{color:#b00000}.page-heading p{font-size:14px;color:#888;line-height:1.6}
+.option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}.option-card{min-height:190px;border:0;border-radius:16px;padding:28px;color:white;text-align:left;cursor:pointer;background:linear-gradient(120deg,#850000,#b00000,#d41414,#a00000);background-size:300% 300%;animation:gradientFlow 7s ease infinite;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 7px 18px rgba(133,0,0,.13);transition:.3s}
+.option-card:hover{transform:translateY(-5px);box-shadow:0 13px 25px rgba(133,0,0,.22);filter:brightness(1.06)}.option-info{display:flex;flex-direction:column;gap:12px}.option-label{font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.75)}.option-name{font-size:22px;font-weight:800}.option-subtitle{font-size:13px;color:rgba(255,255,255,.8)}.arrow{font-size:29px;font-weight:400;transition:transform .25s}.option-card:hover .arrow{transform:translateX(6px)}
+.footer{text-align:center;padding:22px 15px;color:#aaa;font-size:11px;border-top:1px solid #eee;background:white}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;padding:18px}.modal-content{background:white;width:100%;max-width:430px;padding:30px;border-radius:15px;box-shadow:0 15px 45px rgba(0,0,0,.2)}.modal-content h2{font-size:22px;margin-bottom:8px}.modal-content p{font-size:13px;color:#888;margin-bottom:22px}.form-group{margin-bottom:16px}.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#444}.form-group input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none}.form-group input:focus{border-color:#b00000}.modal-actions{display:flex;gap:10px;margin-top:22px}.modal-btn{flex:1;padding:12px;border:0;border-radius:8px;font-weight:700;cursor:pointer}.save-btn{background:#b00000;color:white}.cancel-btn{background:#eee;color:#444}
+@media(max-width:650px){.header{padding:10px 15px;min-height:75px}.header-left{gap:9px}.logo{width:43px;height:43px}.header-title{font-size:15px;letter-spacing:.5px}.header-title span{font-size:8px;letter-spacing:1.5px}.header-right{gap:9px}.admin-avatar{width:32px;height:32px;font-size:13px}.admin-label{font-size:8px}.admin-name{font-size:11px;max-width:75px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logout-btn{padding:8px 10px;font-size:10px}.main-container{padding:35px 17px}.page-heading h1{font-size:25px}.option-grid{grid-template-columns:1fr;gap:15px}.option-card{min-height:145px;padding:20px}.option-name{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-left"><div class="logo"><img src="Logo.jpeg" alt="Balaji Group Logo"></div><div class="header-title">BALAJI GROUP ADMIN<span>CONTRACTOR REWARDS PROGRAM</span></div></div>
+<div class="header-right"><div class="admin-profile"><div class="admin-avatar" id="adminAvatar">A</div><div class="admin-details"><span class="admin-label">LOGGED IN AS</span><span class="admin-name" id="adminName">Admin</span></div></div><button class="logout-btn" onclick="logout()">LOGOUT</button></div>
+</header>
+<main class="main-container">
+<section class="page-heading"><h1>Belgavi (SBT) <span>Administration</span></h1><p>Manage your branch settings and access branch operations.</p></section>
+<section class="option-grid">
+<button class="option-card" onclick="openPasswordModal()"><div class="option-info"><span class="option-label">ACCOUNT SETTINGS</span><span class="option-name">Change Password</span><span class="option-subtitle">Update your branch password</span></div><span class="arrow">→</span></button>
+<button class="option-card" onclick="viewLocation()"><div class="option-info"><span class="option-label">BRANCH DASHBOARD</span><span class="option-name">View Belgavi (SBT)</span><span class="option-subtitle">Open branch dashboard and operations</span></div><span class="arrow">→</span></button>
+</section>
+</main>
+<footer class="footer">© 2026 BALAJI GROUP. All Rights Reserved.</footer>
+<div class="modal" id="passwordModal"><div class="modal-content"><h2>Change Password</h2><p>Update the password for Belgavi (SBT) branch.</p>
+<div class="form-group"><label for="currentPassword">Current Password</label><input type="password" id="currentPassword" placeholder="Enter current password"></div>
+<div class="form-group"><label for="newPassword">New Password</label><input type="password" id="newPassword" placeholder="Enter new password"></div>
+<div class="form-group"><label for="confirmPassword">Confirm New Password</label><input type="password" id="confirmPassword" placeholder="Confirm new password"></div>
+<div class="modal-actions"><button class="modal-btn save-btn" onclick="changePassword()">UPDATE PASSWORD</button><button class="modal-btn cancel-btn" onclick="closePasswordModal()">CANCEL</button></div>
+</div></div>
+<script src="app.js"></script>
+<script>
+const BRANCH="Belgavi (SBT)";
+let admin="Admin";
+
+BT.requireSession("admin").then(function(session){
+admin=session.name;
+document.getElementById("adminName").textContent=admin;
+document.getElementById("adminAvatar").textContent=admin.charAt(0).toUpperCase();
+return BT.api.post("/api/admin/select-branch",{branch:BRANCH});
+}).catch(function(){window.location.replace("Admin.html")});
+
+function openPasswordModal(){document.getElementById("passwordModal").style.display="flex"}
+function closePasswordModal(){
+document.getElementById("passwordModal").style.display="none";
+document.getElementById("currentPassword").value="";
+document.getElementById("newPassword").value="";
+document.getElementById("confirmPassword").value="";
+}
+async function changePassword(){
+const current=document.getElementById("currentPassword").value;
+const newPass=document.getElementById("newPassword").value;
+const confirmPass=document.getElementById("confirmPassword").value;
+if(!current||!newPass||!confirmPass){alert("Please fill in all password fields.");return}
+if(newPass.length<6){alert("New password must contain at least 6 characters.");return}
+if(newPass!==confirmPass){alert("New password and confirmation do not match.");return}
+if(newPass===current){alert("New password must be different from current password.");return}
+try{
+await BT.api.post("/api/admin/branch-password",{branch:BRANCH,currentPassword:current,newPassword:newPass});
+}catch(error){alert(error.message);return}
+alert("Belgavi"+" branch password updated successfully.");
+closePasswordModal();
+}
+function viewLocation(){
+window.location.href="Home.html";
+}
+function logout(){
+if(!confirm("Are you sure you want to logout?"))return;
+BT.api.post("/api/logout").catch(function(){}).then(function(){window.location.href="login.html"});
+}
+</script>
+</body>
+</html>

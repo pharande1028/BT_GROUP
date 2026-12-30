@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leaderboard | Balaji Group</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f5f7;
+    color: #252525;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(110deg, #850000, #c90000, #ed2929);
+    color: white;
+    padding: 15px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand img {
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.brand-text h2 {
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.brand-text p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.user-info {
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+body > nav {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 3%;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+body > nav a {
+    text-decoration: none;
+    color: #444;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    transition: 0.25s;
+}
+
+body > nav a:hover {
+    background: #fff0f0;
+    color: #c00000;
+}
+
+body > nav a.active {
+    background: #c90000;
+    color: white;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 38px auto;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    font-size: 26px;
+    font-weight: 750;
+    color: #222;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* SUMMARY CARDS */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid #ededed;
+    border-radius: 12px;
+    padding: 23px 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.summary-card p {
+    color: #777;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.summary-card h2 {
+    font-size: 26px;
+    font-weight: 750;
+    color: #292929;
+}
+
+.summary-card .subtext {
+    font-size: 11px;
+    color: #999;
+    margin-top: 7px;
+}
+
+/* LEADERBOARD CARD */
+
+.leaderboard-card {
+    background: white;
+    border: 1px solid #ededed;
+    border-radius: 13px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.045);
+}
+
+.table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.table-heading h2 {
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.table-heading p {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* SEARCH */
+
+.search-box {
+    padding: 10px 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    width: 240px;
+    max-width: 100%;
+}
+
+.search-box:focus {
+    border-color: #c90000;
+    box-shadow: 0 0 0 3px rgba(201,0,0,0.07);
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #faf3f3;
+}
+
+th {
+    padding: 16px 17px;
+    text-align: left;
+    color: #9b0000;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid #f0e1e1;
+    white-space: nowrap;
+}
+
+td {
+    padding: 17px;
+    font-size: 13px;
+    color: #444;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #fffafa;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* RANK */
+
+.rank-number {
+    font-weight: 750;
+    color: #555;
+    font-size: 14px;
+}
+
+.top-rank {
+    color: #b8860b;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+/* NAME */
+
+.contractor-name {
+    font-weight: 700;
+    color: #292929;
+}
+
+/* PHONE */
+
+.phone-number {
+    color: #666;
+    font-size: 13px;
+}
+
+/* SALES AMOUNT */
+
+.sales-amount {
+    font-weight: 750;
+    color: #292929;
+    white-space: nowrap;
+}
+
+/* TOP THREE */
+
+.first-place {
+    background: #fffdf4;
+}
+
+.second-place {
+    background: #f9fbff;
+}
+
+.third-place {
+    background: #fff9f5;
+}
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    text-align: center;
+    padding: 35px 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+/* TABLE FOOTER */
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid #eee;
+    padding-top: 17px;
+    margin-top: 10px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 55px;
+    background: linear-gradient(110deg, #850000, #c90000, #ed2929);
+    color: white;
+    text-align: center;
+    padding: 17px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .user-info {
+        text-align: center;
+        width: 100%;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .leaderboard-card {
+        padding: 18px 12px;
+    }
+
+    .table-heading {
+        align-items: flex-start;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="brand">
+
+        <img src="Logo.jpeg" alt="Balaji Group Logo">
+
+        <div class="brand-text">
+            <h2>BALAJI GROUP</h2>
+            <p>CONTRACTOR REWARDS PROGRAM</p>
+        </div>
+
+    </div>
+
+    <div class="user-info">
+        <div>Welcome, <strong id="welcomeUser">User</strong></div>
+        <div>Selected Branch: <strong id="welcomeBranch">Branch</strong></div>
+    </div>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="Home.html">HOME</a>
+    <a href="Addmember.html">ADD MEMBER</a>
+    <a href="Viewmember.html">VIEW MEMBER</a>
+    <a href="Leaderboard.html" class="active">LEADERBOARD</a>
+    <a href="Trip.html">TRIP ELIGIBILITY</a>
+
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <h1>CONTRACTOR LEADERBOARD</h1>
+
+        <p>
+            Track contractor performance and rankings based on total sales generated.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+
+            <p>TOTAL REGISTERED CONTRACTORS</p>
+
+            <h2 id="totalContractors">0</h2>
+
+            <div class="subtext">
+                Total registered members
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <p>TOTAL SALES GENERATED</p>
+
+            <h2 id="totalSales">₹0</h2>
+
+            <div class="subtext">
+                Combined sales of all contractors
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEADERBOARD TABLE -->
+
+    <section class="leaderboard-card">
+
+        <div class="table-heading">
+
+            <div>
+                <h2>Contractor Rankings</h2>
+
+                <p>
+                    Rankings are automatically arranged according to total sales.
+                </p>
+            </div>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search-box"
+                placeholder="Search name or phone..."
+            >
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>RANKING NO.</th>
+                        <th>NAME</th>
+                        <th>PHONE NO.</th>
+                        <th>AMOUNT OF SALES (₹)</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="leaderboardBody">
+
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            Loading leaderboard...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="table-footer">
+
+            <span id="showingCount">
+                Showing 0 contractors
+            </span>
+
+            <span>
+                Sorted by highest sales first
+            </span>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 BALAJI GROUP | CONTRACTOR REWARDS PROGRAM
+</footer>
+
+
+<script src="app.js"></script>
+<script>
+
+/* USER AND BRANCH INFORMATION (server session) */
+const workspaceReady = BT.requireWorkspace();
+
+let cachedMembers = [];
+let cachedBills = [];
+
+
+/* GET MEMBERS AND BILLS (cached from the server) */
+
+function getMembers() {
+    return cachedMembers;
+}
+
+function getBills() {
+    return cachedBills;
+}
+
+
+/* FORMAT CURRENCY */
+
+function formatCurrency(amount) {
+
+    return "₹" + Number(amount).toLocaleString(
+        "en-IN",
+        {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
+
+
+/* CALCULATE SALES */
+
+function calculateLeaderboard() {
+
+    const members = getMembers();
+
+    const bills = getBills();
+
+    const leaderboard = members.map(member => {
+
+        let totalSales = 0;
+
+        bills.forEach(bill => {
+
+            if (
+                String(bill.memberId) === String(member.id)
+            ) {
+
+                const amount = Number(bill.amount);
+
+                if (Number.isFinite(amount) && amount > 0) {
+                    totalSales += amount;
+                }
+
+            }
+
+        });
+
+        return {
+
+            id: member.id,
+
+            name: member.name || "Unknown",
+
+            phone: member.phone || "N/A",
+
+            totalSales: totalSales
+
+        };
+
+    });
+
+
+    // HIGHEST SALES FIRST
+
+    leaderboard.sort((a, b) => {
+
+        if (b.totalSales !== a.totalSales) {
+            return b.totalSales - a.totalSales;
+        }
+
+        return a.name.localeCompare(b.name);
+
+    });
+
+    return leaderboard;
+
+}
+
+
+/* DISPLAY LEADERBOARD */
+
+function displayLeaderboard(data) {
+
+    const tableBody = document.getElementById(
+        "leaderboardBody"
+    );
+
+    tableBody.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty-message">
+                    No contractors registered yet.
+                    Please add members first.
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("showingCount").textContent =
+            "Showing 0 contractors";
+
+        return;
+
+    }
+
+
+    data.forEach((contractor, index) => {
+
+        const rank = index + 1;
+
+        const row = document.createElement("tr");
+
+
+        if (rank === 1) {
+            row.classList.add("first-place");
+        } else if (rank === 2) {
+            row.classList.add("second-place");
+        } else if (rank === 3) {
+            row.classList.add("third-place");
+        }
+
+
+        // RANK
+
+        const rankCell = document.createElement("td");
+
+        rankCell.className =
+            rank <= 3 ? "rank-number top-rank" : "rank-number";
+
+        rankCell.textContent = rank;
+
+
+        // NAME
+
+        const nameCell = document.createElement("td");
+
+        nameCell.className = "contractor-name";
+
+        nameCell.textContent = contractor.name;
+
+
+        // PHONE NUMBER
+
+        const phoneCell = document.createElement("td");
+
+        phoneCell.className = "phone-number";
+
+        phoneCell.textContent = contractor.phone;
+
+
+        // TOTAL SALES
+
+        const salesCell = document.createElement("td");
+
+        salesCell.className = "sales-amount";
+
+        salesCell.textContent =
+            formatCurrency(contractor.totalSales);
+
+
+        // ADD CELLS
+
+        row.appendChild(rankCell);
+        row.appendChild(nameCell);
+        row.appendChild(phoneCell);
+        row.appendChild(salesCell);
+
+        tableBody.appendChild(row);
+
+    });
+
+
+    document.getElementById("showingCount").textContent =
+        "Showing " + data.length + " contractors";
+
+}
+
+
+/* UPDATE SUMMARY CARDS */
+
+function updateSummary(leaderboard) {
+
+    const totalContractors = leaderboard.length;
+
+    const totalSales = leaderboard.reduce(
+        (sum, contractor) => sum + contractor.totalSales,
+        0
+    );
+
+    document.getElementById("totalContractors").textContent =
+        totalContractors;
+
+    document.getElementById("totalSales").textContent =
+        formatCurrency(totalSales);
+
+}
+
+
+/* SEARCH FUNCTIONALITY */
+
+let allContractors = [];
+
+function searchLeaderboard() {
+
+    const searchValue = document.getElementById(
+        "searchInput"
+    ).value.trim().toLowerCase();
+
+
+    const filteredData = allContractors.filter(contractor => {
+
+        return (
+
+            contractor.name.toLowerCase().includes(searchValue) ||
+
+            String(contractor.phone).toLowerCase().includes(searchValue)
+
+        );
+
+    });
+
+
+    displayLeaderboard(filteredData);
+
+}
+
+
+document.getElementById("searchInput").addEventListener(
+    "input",
+    searchLeaderboard
+);
+
+
+/* INITIALIZE LEADERBOARD */
+
+function renderLeaderboard() {
+
+    allContractors = calculateLeaderboard();
+
+    updateSummary(allContractors);
+
+    displayLeaderboard(allContractors);
+
+}
+
+async function initializeLeaderboard() {
+
+    try {
+
+        await workspaceReady;
+
+        const results = await Promise.all([
+            BT.api.get("/api/members"),
+            BT.api.get("/api/bills")
+        ]);
+
+        cachedMembers = results[0];
+        cachedBills = results[1];
+
+        renderLeaderboard();
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+
+/* AUTOMATIC REFRESH */
+
+window.addEventListener("focus", initializeLeaderboard);
+
+
+/* INITIAL LOAD */
+
+initializeLeaderboard();
+
+</script>
+
+</body>
+</html>

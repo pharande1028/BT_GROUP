@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balaji Group | Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #f7f7f7;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* LEFT BRANDING PANEL */
+
+.left-panel {
+    width: 42%;
+    background: linear-gradient(145deg, #b80000, #ed2525, #8d0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.left-panel::before,
+.left-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+}
+
+.left-panel::before {
+    width: 420px;
+    height: 420px;
+    top: -150px;
+    left: -130px;
+}
+
+.left-panel::after {
+    width: 350px;
+    height: 350px;
+    bottom: -130px;
+    right: -100px;
+}
+
+.brand {
+    text-align: center;
+    z-index: 1;
+    animation: fadeUp 0.8s ease;
+}
+
+.logo-box {
+    width: 170px;
+    height: 170px;
+    margin: auto auto 25px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border: 4px solid rgba(255,255,255,0.85);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+    transition: 0.35s ease;
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.logo-box:hover {
+    transform: scale(1.06);
+}
+
+.brand h1 {
+    font-size: clamp(28px, 3.5vw, 43px);
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.brand p {
+    margin-top: 12px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    opacity: 0.85;
+}
+
+/* RIGHT PANEL */
+
+.right-panel {
+    width: 58%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 90% 10%, #ffe6e6, transparent 35%), #fff;
+    padding: 30px;
+    position: relative;
+}
+
+.content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    animation: fadeUp 0.5s ease;
+}
+
+.content h2 {
+    font-size: clamp(32px, 4vw, 45px);
+    color: #222;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.content h2 span,
+.login-heading h2 span {
+    color: #b00000;
+}
+
+.description {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* GRADIENT ANIMATION */
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.primary-button,
+.login-button,
+.role-card {
+    background: linear-gradient(
+        120deg,
+        #850000,
+        #b00000,
+        #d41414,
+        #a00000,
+        #850000
+    );
+    background-size: 300% 300%;
+    animation: gradientFlow 6s ease infinite;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+}
+
+.primary-button:hover,
+.login-button:hover,
+.role-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 11px 22px rgba(133,0,0,0.25);
+    filter: brightness(1.05);
+}
+
+.primary-button:active,
+.login-button:active,
+.role-card:active {
+    transform: scale(0.99);
+}
+
+/* HORIZONTAL ROLE BUTTONS */
+
+.role-options {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+}
+
+.role-card {
+    flex: 1;
+    min-width: 0;
+    padding: 17px 12px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(133,0,0,0.25);
+    white-space: nowrap;
+}
+
+/* LOGIN SCREENS */
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+    text-align: left;
+    animation: fadeUp 0.5s ease;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+.login-heading h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    color: #222;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.login-heading p {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: #333;
+    font-weight: 700;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 13px;
+    outline: none;
+    background: #fff;
+    color: #222;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.form-group input:focus {
+    border-color: #b00000;
+    box-shadow: 0 0 0 4px rgba(176,0,0,0.08);
+}
+
+.password-input {
+    padding-right: 65px !important;
+}
+
+.show-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #b00000;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* LOGIN BUTTON */
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(133,0,0,0.25);
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    border: none;
+    background: transparent;
+    color: #b00000;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    padding: 8px 2px;
+    margin-bottom: 18px;
+    transition: 0.2s ease;
+}
+
+.back-button:hover {
+    color: #700000;
+    transform: translateX(-4px);
+}
+
+/* BRANCH SELECTION */
+
+.branch-label {
+    display: block;
+    width: 75%;
+    max-width: 320px;
+    margin: 0 auto 12px;
+    text-align: left;
+    color: #444;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.branch-button {
+    width: 75%;
+    max-width: 320px;
+    margin: auto;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 18px rgba(133,0,0,0.25);
+}
+
+.branch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 16px;
+    margin-bottom: 5px;
+    background: #fff0f0;
+    border: 1px solid #ffd6d6;
+    border-radius: 13px;
+}
+
+.branch-info-label {
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.branch-info-name {
+    color: #b00000;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* FOOTER */
+
+.footer {
+    position: absolute;
+    bottom: 18px;
+    color: #aaa;
+    font-size: 11px;
+}
+
+/* POPUP OVERLAY */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,0,0,0.48);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 10;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* BRANCH POPUP */
+
+.sidebar {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 410px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    z-index: 11;
+    padding: 0;
+    border-radius: 22px;
+    transform: translate(-50%, -45%) scale(0.92);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.22);
+}
+
+.sidebar.active {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar-header {
+    background: linear-gradient(135deg, #d41414, #850000);
+    color: white;
+    padding: 24px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-header h3 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.sidebar-subtitle {
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+}
+
+.close-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* BRANCH LIST */
+
+.branch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px;
+}
+
+.branch-option {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 17px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.25s ease;
+}
+
+.branch-option:hover {
+    background: #fff1f1;
+    border-color: #b00000;
+    color: #a00000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(176,0,0,0.09);
+}
+
+.branch-option.selected {
+    background: linear-gradient(135deg, #c00000, #850000);
+    border-color: #850000;
+    color: white;
+    box-shadow: 0 5px 15px rgba(133,0,0,0.22);
+}
+
+.check {
+    opacity: 0;
+    font-size: 19px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.branch-option.selected .check {
+    opacity: 1;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .left-panel {
+        width: 100%;
+        height: 35%;
+        min-height: 190px;
+    }
+
+    .right-panel {
+        width: 100%;
+        min-height: 65vh;
+        padding: 25px 20px 60px;
+    }
+
+    .logo-box {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 10px;
+    }
+
+    .brand h1 {
+        font-size: 25px;
+    }
+
+    .brand p {
+        font-size: 9px;
+        margin-top: 5px;
+    }
+
+    .content h2 {
+        font-size: 32px;
+    }
+
+    .description {
+        font-size: 13px;
+        margin-bottom: 28px;
+    }
+
+    .role-options {
+        flex-direction: row;
+        gap: 12px;
+        max-width: 390px;
+    }
+
+    .role-card {
+        padding: 15px 8px;
+        font-size: 13px;
+    }
+
+    .login-card {
+        max-width: 420px;
+    }
+
+    .footer {
+        bottom: 7px;
+        font-size: 9px;
+    }
+
+    .sidebar {
+        width: 410px;
+        max-width: 90%;
+        max-height: 90vh;
+        border-radius: 20px;
+    }
+
+    .sidebar-header {
+        padding: 20px;
+    }
+
+    .branch-list {
+        padding: 17px;
+        gap: 9px;
+    }
+
+    .branch-option {
+        min-height: 46px;
+        padding: 11px 14px;
+    }
+}
+
+@media(max-width: 380px) {
+    .role-options {
+        gap: 8px;
+    }
+
+    .role-card {
+        font-size: 11px;
+        padding: 14px 5px;
+        letter-spacing: 0;
+    }
+}
+
+@media(max-height: 650px) {
+
+    .logo-box {
+        width: 85px;
+        height: 85px;
+        margin-bottom: 10px;
+    }
+
+    .description {
+        margin-bottom: 20px;
+    }
+
+    .sidebar {
+        max-height: 90vh;
+    }
+
+    .branch-list {
+        gap: 7px;
+        padding: 15px;
+    }
+
+    .branch-option {
+        padding: 10px 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT BRANDING PANEL -->
+
+    <section class="left-panel">
+
+        <div class="brand">
+
+            <div class="logo-box">
+                <img src="logo.jpeg" alt="Balaji Group Logo">
+            </div>
+
+            <h1>BALAJI GROUP</h1>
+
+            <p>CONTRACTOR REWARDS PROGRAM</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT PANEL -->
+
+    <section class="right-panel">
+
+
+        <!-- SCREEN 1: ROLE SELECTION -->
+
+        <div class="content screen active" id="roleScreen">
+
+            <h2>
+                Welcome to <span>Balaji Group!</span>
+            </h2>
+
+            <p class="description">
+                Welcome to Balaji Group Contractor Rewards Program.
+                Please select your login type to continue.
+            </p>
+
+            <div class="role-options">
+
+                <button
+                    type="button"
+                    class="role-card"
+                    onclick="openAdminLogin()">
+                    ADMIN LOGIN
+                </button>
+
+                <button
+                    type="button"
+                    class="role-card"
+                    onclick="openUserBranch()">
+                    USER LOGIN
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCREEN 2: ADMIN LOGIN -->
+
+        <div class="content screen" id="adminScreen">
+
+            <div class="login-card">
+
+                <button
+                    type="button"
+                    class="back-button"
+                    onclick="showScreen('roleScreen')">
+                    ← Back to Login Options
+                </button>
+
+                <div class="login-heading">
+
+                    <h2>Admin <span>Login</span></h2>
+
+                    <p>
+                        Enter your administrator credentials
+                        to access the control panel.
+                    </p>
+
+                </div>
+
+                <form id="adminForm">
+
+                    <div class="form-group">
+
+                        <label for="adminName">Admin Name</label>
+
+                        <input
+                            type="text"
+                            id="adminName"
+                            placeholder="Enter admin name"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="adminPassword">Password</label>
+
+                        <div class="input-wrap">
+
+                            <input
+                                type="password"
+                                id="adminPassword"
+                                class="password-input"
+                                placeholder="Enter admin password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                onclick="togglePassword('adminPassword', this)">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Admin Login →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCREEN 3: USER BRANCH SELECTION -->
+
+        <div class="content screen" id="branchScreen">
+
+            <h2>User <span>Login</span></h2>
+
+            <p class="description">
+                Please select your branch to continue
+                with your account login.
+            </p>
+
+            <label class="branch-label">
+                Select Your Branch
+            </label>
+
+            <button
+                type="button"
+                class="primary-button branch-button"
+                onclick="openSidebar()">
+
+                <span id="buttonText">Choose Your Branch</span>
+
+                <span style="font-size:23px;">→</span>
+
+            </button>
+
+            <button
+                type="button"
+                class="back-button"
+                style="margin-top:25px;"
+                onclick="showScreen('roleScreen')">
+                ← Back to Login Options
+            </button>
+
+        </div>
+
+
+        <!-- SCREEN 4: USER CREDENTIALS -->
+
+        <div class="content screen" id="userScreen">
+
+            <div class="login-card">
+
+                <div class="login-heading">
+
+                    <h2>Welcome <span>Back!</span></h2>
+
+                    <p>
+                        Enter your login details to continue.
+                    </p>
+
+                </div>
+
+                <div class="branch-info">
+
+                    <span class="branch-info-label">
+                        Selected Branch
+                    </span>
+
+                    <span
+                        class="branch-info-name"
+                        id="loginBranchName">
+                    </span>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="back-button"
+                    onclick="showScreen('branchScreen')">
+                    ← Change Branch
+                </button>
+
+                <form id="userForm">
+
+                    <div class="form-group">
+
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrap">
+
+                            <input
+                                type="password"
+                                id="password"
+                                class="password-input"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                onclick="togglePassword('password', this)">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Login →
+                    </button>
+
+                </form>
+
+                <button
+                    type="button"
+                    class="back-button"
+                    style="margin-top:12px; margin-bottom:0;"
+                    onclick="showScreen('roleScreen')">
+                    ← Back to Login Options
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+            © 2026 BALAJI GROUP. All Rights Reserved.
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- OVERLAY -->
+
+<div
+    class="overlay"
+    id="overlay"
+    onclick="closeSidebar()">
+</div>
+
+
+<!-- BRANCH SELECTION POPUP -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+        <div class="sidebar-heading">
+
+            <h3>Choose Your Branch</h3>
+
+            <p class="sidebar-subtitle">
+                Select your preferred branch to continue.
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="close-btn"
+            onclick="closeSidebar()"
+            aria-label="Close popup">
+            ×
+        </button>
+
+    </div>
+
+    <div class="branch-list">
+
+        <button type="button" class="branch-option"
+            onclick="selectBranch(this, 'Ichalkaranji')">
+            <span>Ichalkaranji</span>
+            <span class="check">✓</span>
+        </button>
+
+        <button type="button" class="branch-option"
+            onclick="selectBranch(this, 'Sangli')">
+            <span>Sangli</span>
+            <span class="check">✓</span>
+        </button>
+
+        <button type="button" class="branch-option"
+            onclick="selectBranch(this, 'Belgavi (SBT)')">
+            <span>Belgavi (SBT)</span>
+            <span class="check">✓</span>
+        </button>
+
+        <button type="button" class="branch-option"
+            onclick="selectBranch(this, 'Belgavi (TBT)')">
+            <span>Belgavi (TBT)</span>
+            <span class="check">✓</span>
+        </button>
+
+        <button type="button" class="branch-option"
+            onclick="selectBranch(this, 'Athani')">
+            <span>Athani</span>
+            <span class="check">✓</span>
+        </button>
+
+        <button type="button" class="branch-option"
+            onclick="selectBranch(this, 'Sangola')">
+            <span>Sangola</span>
+            <span class="check">✓</span>
+        </button>
+
+        <button type="button" class="branch-option"
+            onclick="selectBranch(this, 'Karad')">
+            <span>Karad</span>
+            <span class="check">✓</span>
+        </button>
+
+    </div>
+
+</aside>
+
+
+<script src="app.js"></script>
+<script>
+
+/* CONFIGURATION */
+
+// Admin can enter ANY name.
+// Only the password is fixed.
+
+const ADMIN_PAGE = "Admin.html";
+const USER_PAGE = "Home.html";
+
+
+/* ELEMENT REFERENCES */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+let selectedBranch =
+    sessionStorage.getItem("selectedBranch") || "";
+
+
+/* SCREEN NAVIGATION */
+
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+}
+
+
+/* ADMIN LOGIN SCREEN */
+
+function openAdminLogin() {
+
+    document.getElementById("adminForm").reset();
+
+    showScreen("adminScreen");
+
+    document.getElementById("adminName").focus();
+
+}
+
+
+/* USER LOGIN SCREEN */
+
+function openUserBranch() {
+
+    showScreen("branchScreen");
+
+}
+
+
+/* BRANCH POPUP */
+
+function openSidebar() {
+
+    sidebar.classList.add("active");
+
+    overlay.classList.add("active");
+
+}
+
+function closeSidebar() {
+
+    sidebar.classList.remove("active");
+
+    overlay.classList.remove("active");
+
+}
+
+
+/* SELECT BRANCH */
+
+function selectBranch(button, branch) {
+
+    document.querySelectorAll(".branch-option").forEach(option => {
+        option.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    selectedBranch = branch;
+
+    document.getElementById("buttonText").textContent = branch;
+
+    document.getElementById("loginBranchName").textContent = branch;
+
+    sessionStorage.setItem("selectedBranch", branch);
+
+    closeSidebar();
+
+    document.getElementById("userForm").reset();
+
+    showScreen("userScreen");
+
+}
+
+
+/* SHOW / HIDE PASSWORD */
+
+function togglePassword(inputId, button) {
+
+    const password = document.getElementById(inputId);
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        button.textContent = "Hide";
+
+    } else {
+
+        password.type = "password";
+
+        button.textContent = "Show";
+
+    }
+
+}
+
+
+/* ADMIN LOGIN VALIDATION */
+
+document.getElementById("adminForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const adminName =
+        document.getElementById("adminName").value.trim();
+
+    const adminPassword =
+        document.getElementById("adminPassword").value;
+
+    if (!adminName || !adminPassword) {
+
+        alert("Please enter your admin name and password.");
+
+        return;
+
+    }
+
+    BT.api.post("/api/login/admin", {
+        name: adminName,
+        password: adminPassword
+    }).then(function() {
+
+        window.location.href = ADMIN_PAGE;
+
+    }).catch(function(error) {
+
+        alert(error.message);
+
+        document.getElementById("adminPassword").value = "";
+
+        document.getElementById("adminPassword").focus();
+
+    });
+
+});
+
+
+/* USER LOGIN VALIDATION */
+
+document.getElementById("userForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    if (!username || !password) {
+
+        alert("Please enter your username and password.");
+
+        return;
+
+    }
+
+    if (!selectedBranch) {
+
+        alert("Please select a branch first.");
+
+        showScreen("branchScreen");
+
+        return;
+
+    }
+
+    BT.api.post("/api/login/user", {
+        username: username,
+        branch: selectedBranch,
+        password: password
+    }).then(function() {
+
+        window.location.href = USER_PAGE;
+
+    }).catch(function(error) {
+
+        alert(error.message);
+
+        document.getElementById("password").value = "";
+
+        document.getElementById("password").focus();
+
+    });
+
+});
+
+
+/* RESTORE SELECTED BRANCH */
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    if (selectedBranch) {
+
+        document.getElementById("buttonText").textContent = selectedBranch;
+
+        document.getElementById("loginBranchName").textContent = selectedBranch;
+
+        document.querySelectorAll(".branch-option").forEach(option => {
+
+            if (option.querySelector("span").textContent === selectedBranch) {
+
+                option.classList.add("selected");
+
+            }
+
+        });
+
+    }
+
+});
+
+
+/* CLOSE POPUP WITH ESCAPE */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeSidebar();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

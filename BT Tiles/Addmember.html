@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balaji Group | Add Member</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f6f8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            width: 100%;
+            padding: 15px 2%;
+            background: linear-gradient(120deg, #650000, #a80000, #d41414);
+            background-size: 200% 200%;
+            animation: gradientMove 7s ease infinite;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .brand-name h1 {
+            font-size: 25px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .brand-name p {
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 4px;
+            opacity: 0.9;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-box,
+        .branch-box {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 11px 18px;
+            border-radius: 14px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            transition: 0.3s ease;
+        }
+
+        .welcome-box:hover,
+        .branch-box:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.23);
+        }
+
+        .small-label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+
+        .user-value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        /* NAVIGATION */
+        .navigation {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 34px;
+            flex-wrap: wrap;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.22);
+        }
+
+        .nav-button {
+            position: relative;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.85);
+            padding: 10px 2px;
+            font-size: 12px;
+            font-weight: 650;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .nav-button::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 3px;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.25s ease;
+        }
+
+        .nav-button:hover,
+        .nav-button.active {
+            color: white;
+        }
+
+        .nav-button:hover::after,
+        .nav-button.active::after {
+            width: 100%;
+        }
+
+        /* MAIN */
+        main {
+            flex: 1;
+            padding: 35px 5%;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-heading {
+            color: #850000;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .page-description {
+            color: #858585;
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            font-weight: 500;
+        }
+
+        /* FORM CONTAINER */
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 17px;
+            border: 1px solid #eeeeee;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .form-top {
+            padding: 25px 32px;
+            background: #fff8f8;
+            border-bottom: 1px solid #f0e5e5;
+        }
+
+        .form-top h2 {
+            font-size: 19px;
+            color: #850000;
+            margin-bottom: 6px;
+        }
+
+        .form-top p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .member-form {
+            padding: 32px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px 28px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #414141;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .required {
+            color: #c00000;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dedede;
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+            color: #333;
+            background: #fdfdfd;
+            transition: 0.25s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #a80000;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(168,0,0,0.08);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #aaa;
+        }
+
+        /* OCCUPATION */
+        .occupation-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 3px;
+        }
+
+        .occupation-option {
+            position: relative;
+        }
+
+        .occupation-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .occupation-option label {
+            min-height: 58px;
+            border: 1px solid #dedede;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+            color: #555;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s ease;
+            background: #fdfdfd;
+        }
+
+        .occupation-option label:hover {
+            border-color: #b35a5a;
+            background: #fff8f8;
+        }
+
+        .occupation-option input:checked + label {
+            border-color: #a80000;
+            background: #fff3f3;
+            color: #850000;
+            box-shadow: 0 0 0 2px rgba(168,0,0,0.07);
+        }
+
+        .occupation-option input:checked + label::before {
+            content: "✓";
+            font-size: 14px;
+            font-weight: 800;
+            color: #a80000;
+        }
+
+        .occupation-option input:focus-visible + label {
+            outline: 2px solid #a80000;
+            outline-offset: 3px;
+        }
+
+        .occupation-hint {
+            color: #999;
+            font-size: 11px;
+            margin-top: 9px;
+        }
+
+        /* BUTTONS */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 14px;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .btn {
+            padding: 13px 27px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .reset-btn {
+            background: white;
+            color: #777;
+            border: 1px solid #ddd;
+        }
+
+        .reset-btn:hover {
+            background: #f5f5f5;
+            border-color: #aaa;
+        }
+
+        .submit-btn {
+            background: linear-gradient(120deg, #790000, #c00000);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 10px rgba(150,0,0,0.18);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(150,0,0,0.25);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* MESSAGE */
+        .form-message {
+            display: none;
+            margin-top: 20px;
+            padding: 13px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .form-message.success {
+            display: block;
+            color: #267443;
+            background: #eff9f1;
+            border: 1px solid #cce8d2;
+        }
+
+        .form-message.error {
+            display: block;
+            color: #a00000;
+            background: #fff1f1;
+            border: 1px solid #f0caca;
+        }
+
+        /* FOOTER */
+        footer {
+            width: 100%;
+            padding: 20px 15px;
+            background: linear-gradient(120deg, #650000, #a80000, #d41414);
+            color: white;
+            text-align: center;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.12);
+        }
+
+        footer h3 {
+            font-size: 15px;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            font-size: 12px;
+            opacity: 0.85;
+            margin-top: 3px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .header-top {
+                flex-wrap: wrap;
+            }
+
+            .navigation {
+                gap: 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 18px 15px;
+            }
+
+            .header-top {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .logo-section {
+                justify-content: center;
+            }
+
+            .brand-name h1 {
+                font-size: 21px;
+            }
+
+            .brand-name p {
+                font-size: 9px;
+            }
+
+            .user-section {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .welcome-box,
+            .branch-box {
+                min-width: 135px;
+                text-align: center;
+            }
+
+            .navigation {
+                gap: 18px;
+            }
+
+            .nav-button {
+                font-size: 10px;
+            }
+
+            main {
+                padding: 25px 15px;
+            }
+
+            .form-top {
+                padding: 22px 20px;
+            }
+
+            .member-form {
+                padding: 23px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 21px;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .occupation-options {
+                gap: 9px;
+            }
+
+            .occupation-option label {
+                font-size: 11px;
+                min-height: 55px;
+                gap: 5px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .navigation {
+                gap: 12px;
+            }
+
+            .nav-button {
+                font-size: 9px;
+            }
+
+            .logo {
+                width: 55px;
+                height: 55px;
+            }
+
+            .brand-name h1 {
+                font-size: 18px;
+            }
+
+            .occupation-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="header-top">
+
+            <div class="logo-section">
+                <img src="logo.jpeg" alt="Balaji Group Logo" class="logo">
+
+                <div class="brand-name">
+                    <h1>BALAJI GROUP</h1>
+                    <p>CONTRACTOR REWARDS PROGRAM</p>
+                </div>
+            </div>
+
+            <div class="user-section">
+
+                <div class="welcome-box">
+                    <div class="small-label">Welcome</div>
+                    <div class="user-value" id="welcomeUser">User</div>
+                </div>
+
+                <div class="branch-box">
+                    <div class="small-label">Selected Branch</div>
+                    <div class="user-value" id="selectedBranch">Branch</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation">
+
+            <button class="nav-button" data-page="HOME">HOME</button>
+
+            <button class="nav-button active" data-page="ADD MEMBER">ADD MEMBER</button>
+
+            <button class="nav-button" data-page="VIEW MEMBER">VIEW MEMBER</button>
+
+            <button class="nav-button" data-page="LEADERBOARD">LEADERBOARD</button>
+
+            <button class="nav-button" data-page="TRIP ELIGIBILITY">TRIP ELIGIBILITY</button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <div class="page-header">
+
+            <h2 class="page-heading">ADD MEMBER</h2>
+
+            <p class="page-description">
+                BALAJI GROUP | NEW MEMBER REGISTRATION
+            </p>
+
+        </div>
+
+
+        <!-- REGISTRATION FORM -->
+        <section class="form-container">
+
+            <div class="form-top">
+                <h2>Member Registration</h2>
+                <p>Enter the details below to register a new member.</p>
+            </div>
+
+
+            <form class="member-form" id="memberForm">
+
+                <div class="form-grid">
+
+                    <!-- NAME -->
+                    <div class="form-group">
+
+                        <label for="memberName">
+                            FULL NAME <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="memberName"
+                            name="name"
+                            placeholder="Enter full name"
+                            maxlength="100"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PHONE -->
+                    <div class="form-group">
+
+                        <label for="phone">
+                            PHONE NUMBER <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter 10-digit mobile number"
+                            maxlength="10"
+                            pattern="[6-9][0-9]{9}"
+                            inputmode="numeric"
+                            autocomplete="tel-national"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- ADDRESS -->
+                    <div class="form-group full-width">
+
+                        <label for="address">
+                            ADDRESS <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="address"
+                            name="address"
+                            placeholder="Enter complete residential address"
+                            maxlength="500"
+                            autocomplete="street-address"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- OCCUPATION -->
+                    <div class="form-group full-width">
+
+                        <label>
+                            OCCUPATION <span class="required">*</span>
+                        </label>
+
+                        <div class="occupation-options">
+
+                            <div class="occupation-option">
+                                <input
+                                    type="radio"
+                                    id="contractor"
+                                    name="occupation"
+                                    value="Contractor"
+                                    required
+                                >
+                                <label for="contractor">Contractor</label>
+                            </div>
+
+                            <div class="occupation-option">
+                                <input
+                                    type="radio"
+                                    id="engineer"
+                                    name="occupation"
+                                    value="Engineer"
+                                >
+                                <label for="engineer">Engineer</label>
+                            </div>
+
+                            <div class="occupation-option">
+                                <input
+                                    type="radio"
+                                    id="mistri"
+                                    name="occupation"
+                                    value="Mistri"
+                                >
+                                <label for="mistri">Mistri</label>
+                            </div>
+
+                        </div>
+
+                        <p class="occupation-hint">
+                            Select one occupation for the member.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+
+                <!-- ACTION BUTTONS -->
+                <div class="form-actions">
+
+                    <button type="reset" class="btn reset-btn">
+                        RESET FORM
+                    </button>
+
+                    <button type="submit" class="btn submit-btn">
+                        REGISTER MEMBER
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>BALAJI GROUP</h3>
+
+        <p>© 2026 Balaji Group. All Rights Reserved.</p>
+
+        <p>Contractor Rewards Program</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="app.js"></script>
+    <script>
+
+        // LOGIN DETAILS (server session)
+        BT.requireWorkspace();
+
+
+        // NAVIGATION
+        document.querySelectorAll(".nav-button").forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                const page = this.dataset.page;
+
+                const pages = {
+                    "HOME": "Home.html",
+                    "ADD MEMBER": "Addmember.html",
+                    "VIEW MEMBER": "Viewmember.html",
+                    "LEADERBOARD": "Leaderboard.html",
+                    "TRIP ELIGIBILITY": "Trip.html"
+                };
+
+                if (pages[page]) {
+                    window.location.href = pages[page];
+                }
+
+            });
+
+        });
+
+
+        // PHONE NUMBER INPUT
+        document.getElementById("phone").addEventListener("input", function() {
+
+            this.value = this.value.replace(/\D/g, "").slice(0, 10);
+
+        });
+
+
+        // FORM SUBMISSION
+        const memberForm = document.getElementById("memberForm");
+        const formMessage = document.getElementById("formMessage");
+
+        memberForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (!memberForm.reportValidity()) {
+                return;
+            }
+
+            const submitButton = memberForm.querySelector('[type="submit"]');
+
+            if (submitButton) submitButton.disabled = true;
+
+            try {
+
+                await BT.api.post("/api/members", {
+
+                    name: document.getElementById("memberName").value.trim(),
+
+                    phone: document.getElementById("phone").value.trim(),
+
+                    address: document.getElementById("address").value.trim(),
+
+                    occupation: document.querySelector(
+                        'input[name="occupation"]:checked'
+                    ).value
+
+                });
+
+                // RESET FORM, then show the message (reset clears it)
+                memberForm.reset();
+
+                formMessage.textContent =
+                    "Member registered successfully!";
+
+                formMessage.className = "form-message success";
+
+            } catch (error) {
+
+                formMessage.textContent = error.message;
+
+                formMessage.className = "form-message error";
+
+            } finally {
+
+                if (submitButton) submitButton.disabled = false;
+
+            }
+
+        });
+
+
+        // RESET MESSAGE
+        memberForm.addEventListener("reset", function() {
+
+            formMessage.textContent = "";
+            formMessage.className = "form-message";
+
+        });
+
+    </script>
+
+</body>
+</html>

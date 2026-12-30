@@ -1,0 +1,14 @@
+{
+  "name": "balaji-group-backend",
+  "version": "1.0.0",
+  "description": "Backend API and static server for the Balaji Group Contractor Rewards Program",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
